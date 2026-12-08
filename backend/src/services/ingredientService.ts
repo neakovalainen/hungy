@@ -1,7 +1,5 @@
-// insert here data fetching functionality
 import { Ingredient } from '../models/ingredientModel.ts'
 import { type Request } from 'express'
-
 
 const getIngredient = async (id: number | undefined) => {
   const ingredient = await Ingredient.findByPk(id)

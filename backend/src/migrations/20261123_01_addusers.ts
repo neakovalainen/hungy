@@ -33,10 +33,49 @@ export const up = async ({ context: queryInterface }: { context: QueryInterface}
       allowNull: false,
       references: { model: 'users', key: 'id' }
     }
+  }),
+  await queryInterface.createTable('recipes', {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    name: {
+      type: DataTypes.TEXT,
+      allowNull: false
+    },
+    instructions: {
+      type: DataTypes.TEXT,
+      allowNull: false
+    },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: 'users', key: 'id' }
+    }
+  }),
+  await queryInterface.createTable('reciperelation', {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
+    },
+    recipe_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: 'recipes', key: 'id'}
+    },
+    ingredient_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: 'ingredients', key: 'id'}
+    }
   })
 }
 
 export const down = async ({ context: queryInterface }: { context: QueryInterface}) => {
   await queryInterface.dropTable('ingredients')
   await queryInterface.dropTable('users')
+  await queryInterface.dropTable('recipes')
+  await queryInterface.dropTable('reciperelation')
 }

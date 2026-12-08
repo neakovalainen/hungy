@@ -8,6 +8,7 @@ const ingredientRouter = express.Router()
 
 const extractToken = (request: Request) => {
   const authorization = request.get('authorization')
+  console.log('in backend the auth:', authorization)
   if ( authorization && authorization.startsWith('Bearer ')) {
     return authorization.replace('Bearer ', '')
   }
@@ -29,7 +30,7 @@ ingredientRouter.get('/', async (request: Request, response: Response) => {
     return response.status(400)
   }
   const token = jwt.verify(extractToken(request), process.env.SECRET) as extendedJwtPayload
-
+  console.log('token accepted', token)
   if (!token.id) {
     return response.status(401).json({ error: 'invalid token....'})
   }

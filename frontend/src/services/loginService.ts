@@ -10,7 +10,7 @@ export const setToken = (createToken: string) => {
 
 export const getAuth = () => {
   const token = window.localStorage.getItem('bearerToken')
-
+  console.log('ing getauth service, token:', token)
   const config = {
     headers: { Authorization: token}
   }

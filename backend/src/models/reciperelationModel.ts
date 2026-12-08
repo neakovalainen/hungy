@@ -1,0 +1,31 @@
+import { Model, DataTypes, type InferAttributes } from 'sequelize'
+import { sequelize } from '../utils/db.ts'
+
+export class RecipeRelation extends Model<InferAttributes<RecipeRelation>> {
+  declare id: number;
+  declare recipe_id: number;
+  declare ingredient_id: number;
+}
+
+RecipeRelation.init({
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
+  },
+  recipe_id: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: { model: 'recipes', key: 'id'}
+  },
+  ingredient_id: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    references: { model: 'ingredients', key: 'id'}
+  }
+}, {
+  sequelize,
+  underscored: true,
+  timestamps: false,
+  modelName: 'reciperelation'
+})

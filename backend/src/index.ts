@@ -2,6 +2,7 @@ import express from 'express'
 import ingredientRouter from './controllers/ingredients.ts'
 import userRouter from './controllers/users.ts'
 import loginRouter from './controllers/login.ts'
+import recipeRouter from './controllers/recipes.ts'
 
 import path from 'path'
 
@@ -19,7 +20,7 @@ app.use(express.static('dist'))
 app.use('/api/ingredients', ingredientRouter)
 app.use('/api/users', userRouter)
 app.use('/api/login', loginRouter)
-
+app.use('/api/recipes', recipeRouter)
 app.get('/ping', (_request, response) => {
   console.log('pingeddd')
   response.send('pongsis')

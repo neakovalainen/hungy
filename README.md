@@ -1,4 +1,4 @@
-# hungy
+# recipe and ingredient manager 
 
 feeling hungry? don't know what to eat, even though your kitchen is full? worry not! now you have a place where to store your recipes and ingredients, and can actually know if you have everything you need for them!!
 
@@ -19,4 +19,4 @@ feeling hungry? don't know what to eat, even though your kitchen is full? worry 
 - postgresql database
 
 ### other 
-This project has been on my to-do list/existed in my mind as an idea for the last couple years. I'm finally actually starting it to get credits (10) for the course Full stack project (CSM141093). I'm starting this project on 16th of november, and the plan is to finish during december. 
+This project has been on my to-do list/existed in my mind as an idea for the last couple years. I'm finally actually starting it to get credits (10) for the course Full stack project (CSM141093). I'm starting this project on 16th of november, and the plan is to finish during january. 

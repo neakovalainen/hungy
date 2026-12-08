@@ -148,3 +148,15 @@ p {
   width: 400px;
   height: 500px;
 }
+
+.recipe_textarea {
+  background-color: #F0D9E4;
+  color: #16131F;
+  border-radius: 7px;
+  padding: 3%;
+  font-family: "Redaction", serif;
+  font-size: 115%;
+  margin-top: 3%;
+  width: 40rem;
+  height: 6rem;
+}

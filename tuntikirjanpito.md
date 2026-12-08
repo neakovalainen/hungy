@@ -4,7 +4,7 @@
 Hmm uhh yeah, I had to do a week break due to exams and a project in another course. SO my goals have changed a bit... I try to do as much as I can this and next week, and after that I will keep my winter holiday and continue in january. I'm hoping to have 100 hours done before that but I gues we'll see.<br>
 My goal today is to solve a jwt error that comes from /api/ingredients and I'm not sure what to do after that...
 <br>
-I was able to solve the error!! there was all kinda stuff but mainly a basic wrong usage of concat..
+I was able to solve the error!! there was all kinda stuff but mainly a basic wrong usage of concat.. Now my goal is to improve error handling and fix some small bugs as well as do frontend refactoring! After that I will start on the recipe listing page that will appear when pressing recipes button from the navigation bar.
 ## 27.11.2026
 Today I will focus on the recipe page and make it as ready as possible. Ideally at least 7 hours! <br>
 Right now almost 6 hours done, I was able to create the recipe page, but recipe addition does not work yet for some reason. I will spend the rest of the day to figure it out, but if i don't get it done, I will continue it next week.

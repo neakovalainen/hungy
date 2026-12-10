@@ -40,7 +40,7 @@ const App = () => {
       <Route
       path='/recipes'
       element={loggedIn
-      ? <RecipePage />
+      ? <RecipePage loggedIn={loggedIn}/>
       : <Navigate to='/login' replace />
       } />
       <Route 

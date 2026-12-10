@@ -1,6 +1,6 @@
 import express, {type Request, type Response} from 'express'
 import bcrypt from 'bcrypt'
-import userService from '../services/userService.ts'
+import userService from '../db_services/userService.ts'
 import { type UserType } from '../types.ts'
 
 const userRouter = express.Router()

@@ -2,8 +2,12 @@ import { Recipe } from '../models/recipeModel.ts'
 import { RecipeRelation } from '../models/reciperelationModel.ts'
 import { type Request } from 'express'
 
-const getRecipes = async () => {
-  const data = Recipe.findAll()
+const getRecipes = async (id: number | undefined) => {
+  const data = await Recipe.findAll({
+    where: {
+      user_id: id
+    }
+  })
   return data
 }
 

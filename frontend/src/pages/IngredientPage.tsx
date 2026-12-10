@@ -7,11 +7,15 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
   const [ingredients, setIngredients] = useState<Ingredient[]>([])
 
   useEffect(() => {
-    console.log('useeffect was called!!')
-    console.log('logged in?', loggedIn)
-    ingredientService.getAll().then(originalIngredients => {
-      setIngredients(originalIngredients)
-    })
+    const fetchIngredients = async () => {
+      try {
+        const originalIngredients = await ingredientService.getAll()
+        setIngredients(originalIngredients)
+      } catch (error) {
+        console.error('error fetching ingredients', error)
+      }
+    }
+    fetchIngredients()
   }, [loggedIn])
 
   const addIngredient = async (event: React.SyntheticEvent) => {
@@ -26,7 +30,6 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
   }
   return (
     <div className='ingredientdiv'>
-      {/* <div className='ingredientdiv'> */}
         <p id='newingredientparagraph'>Add new ingredient:</p>
         <form onSubmit={addIngredient}>
           <label>
@@ -43,7 +46,6 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
             <li className="ingredient" key={ingredient.id}>{ingredient.name}</li>
           )}
         </ul>
-      {/* </div> */}
       <div>
         <img className="fridge" src="../designs/closedfridge.png"></img>
       </div>

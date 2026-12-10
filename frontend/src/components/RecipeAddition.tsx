@@ -1,14 +1,14 @@
 import { useState } from "react"
 import ingredientService from "../services/ingredientService"
 import recipeService from "../services/recipeService"
-import { type NewIngredient, type NewRecipe, type NewRecipeIngredientRelation } from "../types"
+import { type NewIngredient, type NewRecipe, type NewRecipeIngredientRelation, type Recipe } from "../types"
 
 const RecipeAddition = () => {
   const [recipeName, setRecipeName] = useState('')
   const [recipeIngredients, setRecipeIngredients] = useState<NewIngredient[]>([])
   const [currentIngredient, setCurrentIngredient] = useState('')
   const [recipeInstructions, setRecipeInstructions] = useState('')
-  const [recipeState, setRecipeState] = useState('')
+  const [recipeState, setRecipeState] = useState('home')
 
   const handleIngredientAddition = (event: React.SyntheticEvent) => {
     event.preventDefault()
@@ -24,11 +24,17 @@ const RecipeAddition = () => {
       name: recipeName,
       instructions: recipeInstructions
     }
+    let recipe_to_add: Recipe = {
+      id: 0,
+      name: '',
+      instructions: '',
+      user_id: 0
+    }
     const added_ingredient_ids: number[] = []
     const already_added = await ingredientService.getAll() // get all ingredients to check what has to be added
 
     if (already_added.length === 0) { // this happens only if there are no previous ingredients added
-      for (let i = 0; i <= recipeIngredients.length; i++) {
+      for (let i = 0; i < recipeIngredients.length; i++) {
         try {
           const added = await ingredientService.addNew(recipeIngredients[i]) // add all ingredients given in a recipe
           added_ingredient_ids.push(added.id)
@@ -64,25 +70,36 @@ const RecipeAddition = () => {
     }
 
     try {
-      const recipe_to_add = await recipeService.addNew(recipe)
-      if (worked) {
-        for (let i = 0; i <= added_ingredient_ids.length; i++) {
-          const relation: NewRecipeIngredientRelation = {
-            recipe_id: recipe_to_add.id,
-            ingredient_id: added_ingredient_ids[i],
-          }
-          try {
-            await recipeService.addRecipeIngredientRelation(relation)
-          } catch (error) {
-            console.error('error adding relation', error)
-          }
+      recipe_to_add = await recipeService.addNew(recipe)
+    } catch (error) {
+      worked = false
+      console.error('error adding recipe', error)
+    }
+    if (worked) {
+      console.log('all ingredient ids', added_ingredient_ids)
+      for (let i = 0; i < added_ingredient_ids.length; i++) {
+        const relation: NewRecipeIngredientRelation = {
+          recipe_id: recipe_to_add.id,
+          ingredient_id: added_ingredient_ids[i],
+        }
+        try {
+          console.log('relation to be added:', relation)
+          await recipeService.addRecipeIngredientRelation(relation)
+        } catch (error) {
+          console.error('error adding relation', error)
         }
       }
-    } catch (error) {
-        console.error('error adding recipe', error)
     }
   }
-
+  if (recipeState === 'home') {
+    return (
+      <div>
+        <button type="button" onClick={() => setRecipeState('name')}>
+           add a new recipe!
+        </button>
+      </div>
+    )
+  }
   if (recipeState === 'name') {
     return (
     <div className="ingredientdiv">
@@ -98,7 +115,9 @@ const RecipeAddition = () => {
             />
           </label>
         </form>
-        <button type="button" onClick={() => setRecipeState('ingredients')}>edit ingredients</button>
+        <button type="button" onClick={() => setRecipeState('ingredients')}>
+          edit ingredients
+        </button>
       <img className="book" src="../designs/bookclosed.png"></img>
     </div>
   )}
@@ -124,8 +143,12 @@ const RecipeAddition = () => {
             <li className="ingredient" key={ingredient.name}>{ingredient.name}</li>
           )}
         </ul>
-        <button type="button" onClick={() => setRecipeState('name')}>edit name</button>
-        <button type="button" onClick={() => setRecipeState('instructions')}>edit instructions</button>
+        <button type="button" onClick={() => setRecipeState('name')}>
+          edit name
+        </button>
+        <button type="button" onClick={() => setRecipeState('instructions')}>
+          edit instructions
+        </button>
       <img className="book" src="../designs/bookopen.png"></img>
     </div>
     )}
@@ -146,7 +169,9 @@ const RecipeAddition = () => {
         </label>
         <button type='submit'>add</button>
       </form>
-      <button type="button" onClick={() => setRecipeState('ingredients')}>edit ingredients</button>
+      <button type="button" onClick={() => setRecipeState('ingredients')}>
+        edit ingredients
+      </button>
       <img className="book" src="../designs/bookopen.png"></img>
     </div>
   )}

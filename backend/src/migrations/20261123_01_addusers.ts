@@ -54,7 +54,7 @@ export const up = async ({ context: queryInterface }: { context: QueryInterface}
       references: { model: 'users', key: 'id' }
     }
   }),
-  await queryInterface.createTable('reciperelation', {
+  await queryInterface.createTable('reciperelations', {
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -77,5 +77,5 @@ export const down = async ({ context: queryInterface }: { context: QueryInterfac
   await queryInterface.dropTable('ingredients')
   await queryInterface.dropTable('users')
   await queryInterface.dropTable('recipes')
-  await queryInterface.dropTable('reciperelation')
+  await queryInterface.dropTable('reciperelations')
 }

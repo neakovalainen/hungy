@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import express, {type Request, type Response} from 'express'
 import config from '../utils/config.ts'
-import userService from '../services/userService.ts'
+import userService from '../db_services/userService.ts'
 
 const loginRouter = express.Router()
 

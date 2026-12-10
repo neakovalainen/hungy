@@ -1,7 +1,7 @@
 import express, {request, type Request, type Response} from 'express'
-import ingredientService from '../services/ingredientService.ts'
+import ingredientService from '../db_services/ingredientService.ts'
 import jwt from 'jsonwebtoken'
-import userService from '../services/userService.ts'
+import userService from '../db_services/userService.ts'
 import type { extendedJwtPayload } from '../types.ts'
 
 const ingredientRouter = express.Router()

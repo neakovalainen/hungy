@@ -3,10 +3,12 @@ import RecipeAddition from "../components/RecipeAddition"
 import recipeService from "../services/recipeService"
 import { type Recipe } from "../types"
 import Dropdown from "../components/Dropdown"
+import ErrorMessage from "../components/ErrorMessage"
 
 const RecipePage = () => {
   const [showAddition, setShowAddition] = useState(false)
   const [recipes, setRecipes] = useState<Recipe[]>([])
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchRecipes = async () => {
@@ -14,7 +16,10 @@ const RecipePage = () => {
         const fetched_recipes = await recipeService.getAll()
         setRecipes(fetched_recipes)
       } catch (error) {
-        console.error('error fetching ingredients', error)
+        setErrorMessage('error fetching recipes')
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 4000)
       }
     }
     fetchRecipes()
@@ -29,6 +34,7 @@ const RecipePage = () => {
         <h1>
           Saved Recipes
         </h1>
+        <ErrorMessage message={errorMessage} />
         <button id="to_recipe_form" type="button" onClick={() => setShowAddition(true)}>
            + create new
         </button>

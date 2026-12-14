@@ -9,6 +9,8 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   const [currentIngredient, setCurrentIngredient] = useState('')
   const [recipeInstructions, setRecipeInstructions] = useState('')
   const [recipeState, setRecipeState] = useState('name')
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
 
   const saveName = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
@@ -47,7 +49,10 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
           added_ingredient_ids.push(added.id)
         } catch (error) {
           worked = false
-          console.error('error adding ingredient', error)
+          setErrorMessage('error adding ingredient')
+          setTimeout(() => {
+            setErrorMessage(null)
+          }, 4000)
         }
       }
     } else { 
@@ -70,7 +75,10 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
             added_ingredient_ids.push(added.id)
           } catch (error) {
             worked = false
-            console.error('error adding ingredient', error)
+            setErrorMessage('error adding ingredient')
+            setTimeout(() => {
+              setErrorMessage(null)
+            }, 4000)
           }
         }
       }

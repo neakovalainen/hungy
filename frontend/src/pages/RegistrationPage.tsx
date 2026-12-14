@@ -29,14 +29,13 @@ const RegistrationPage = () => {
         await userService.addNew(user_to_add)
         navigate('/login')
       } catch (error) {
-        console.log('error', error)
         if (user_to_add.password.length < 7) {
-          setErrorMessage('password is too short')
+          setErrorMessage('Password is too short')
           setTimeout(() => {
             setErrorMessage(null)
           }, 4000)
         } else {
-          setErrorMessage('either there was a server error or the username is already taken')
+          setErrorMessage('Either there was a server error or the username is already taken')
           setTimeout(() => {
             setErrorMessage(null)
           }, 4000)

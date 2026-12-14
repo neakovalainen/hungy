@@ -11,7 +11,7 @@ loginRouter.post('/', async (request: Request, response: Response) => {
     return response.status(401).end()
   }
 
-  const user = await userService.getUserByUsername(request.body)
+  const user = await userService.getUserByUsername(request.body.username)
 
   const correctPassword: boolean = user === null ?
   false

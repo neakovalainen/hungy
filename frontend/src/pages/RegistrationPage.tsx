@@ -2,12 +2,13 @@ import { useState } from "react"
 import userService from "../services/userService"
 import type { NewUser } from "../types"
 import { useNavigate } from "react-router-dom"
+import ErrorMessage from "../components/ErrorMessage"
 
 const RegistrationPage = () => {
   const [newUsername, setNewUsername] = useState('')
   const [userPassword, setUserPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const navigate = useNavigate()
 
   const add_user = async (event: React.SyntheticEvent) => {
@@ -15,24 +16,40 @@ const RegistrationPage = () => {
     if (userPassword != confirmPassword) {
       setUserPassword('')
       setConfirmPassword('')
-      return console.log('oh noh, passwords do not match..')
-    }
-    const user_to_add: NewUser = {
-      username: newUsername,
-      password: userPassword
+      setErrorMessage('passwords do not match')
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 4000)
+    } else {
+      const user_to_add: NewUser = {
+        username: newUsername,
+        password: userPassword
+      }
+      try {
+        await userService.addNew(user_to_add)
+        navigate('/login')
+      } catch (error) {
+        console.log('error', error)
+        if (user_to_add.password.length < 7) {
+          setErrorMessage('password is too short')
+          setTimeout(() => {
+            setErrorMessage(null)
+          }, 4000)
+        } else {
+          setErrorMessage('either there was a server error or the username is already taken')
+          setTimeout(() => {
+            setErrorMessage(null)
+          }, 4000)
+        }
+      }
     }
 
-    try {
-      await userService.addNew(user_to_add)
-      navigate('/login')
-    } catch (error) {
-      console.error('oh noh, error in registering user', error)
-    }
   }
 
   return (
     <div className="centerdiv">
       <h1>Register</h1>
+      <ErrorMessage message={errorMessage} />
       <p>Provide your information below to create a new account.</p>
       <form onSubmit={add_user}>
         <label className="inputlabel">

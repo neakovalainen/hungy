@@ -13,9 +13,10 @@ const getUsers = async () => {
 }
 
 const getUserByUsername = async (body: Request["body"]) => {
+  console.log('BODYYYYY', body)
   const user = await User.findOne({
     where: {
-      username: body.username
+      username: body
     }
   })
   return user

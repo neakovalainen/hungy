@@ -1,12 +1,17 @@
 # timelogs for the project and daily logs on what I did (or tried to do)
 
+## 14.12.2026
+I will try to get 30 hours this week done, so that I would be at 100 hours before winterbreak. I have been fixing bugs and cleaning the ui so far and am now doing proper error messages for frontend. Once those are done I'll do some kind of confirmation messages!
+
 ## 11.12.2026
 A lot of yesterday went into debugging, but I was able to start the recipe listing page. I will continue that today and once i get it done-ish, I want to start cleaning and correcting frontend error handling.
-trying to use this as a guide: https://www.codemzy.com/blog/reactjs-dropdown-component
+hours today: 2h 52min
+### hours total: 70h 38min
+
 ## 10.12.2026
 My plan today is to continue the recipe listing page and improve error handling, so that errors are shown to the user (which they currently are not...).
 hours today: 3h 2min
-## hours total: 67h 46min
+### hours total: 67h 46min
 ## 8.12.2026
 Hmm uhh yeah, I had to do a week break due to exams and a project in another course. So my goals have changed a bit... I try to do as much as I can this and next week, and after that I will keep my winter holiday and continue in january. I'm hoping to have 100 hours done before that but I gues we'll see.<br>
 My goal today is to solve a jwt error that comes from /api/ingredients and I'm not sure what to do after that...

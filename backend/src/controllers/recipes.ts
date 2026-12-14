@@ -1,7 +1,4 @@
 import express, {type Request, type Response} from 'express'
-import jwt from 'jsonwebtoken'
-import userService from '../db_services/userService.ts'
-import type { extendedJwtPayload } from '../types.ts'
 import recipeService from '../db_services/recipeService.ts'
 import identifyUser from '../middlewares/identifyUser.ts'
 

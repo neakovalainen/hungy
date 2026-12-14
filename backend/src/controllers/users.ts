@@ -21,7 +21,15 @@ userRouter.get('/:id', async (request: Request, response: Response) => {
 })
 
 userRouter.post('/', async (request: Request, response: Response) => {
+  if (request.body.password.length < 7) {
+    return response.status(400).json({ error: 'password too short' } )
+  }
   const hashedPassword = await bcrypt.hash(request.body.password, 10)
+  const username_availability = await userService.getUserByUsername(request.body.username)
+  console.log('username_availability', username_availability)
+  if (username_availability) {
+    return response.status(400).json({ error: 'username already taken' })
+  }
   const user: UserType = {
       id: request.body.id,
       username: request.body.username,

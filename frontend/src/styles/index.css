@@ -268,8 +268,11 @@ p {
   color: #C1A0AC;
 }
 
-/* #ingredient_button {
-  background: transparent;
-  color: #F0D9E4;
-  font-size: 120%;
-} */
+#errormessage {
+  background-color: #44140c;
+  color:#f1bcb3;
+  border-radius: 10px;
+  padding: 2%;
+  width: fit-content;
+  margin: 2% auto;
+}

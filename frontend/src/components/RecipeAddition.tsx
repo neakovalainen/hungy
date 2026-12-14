@@ -3,12 +3,12 @@ import ingredientService from "../services/ingredientService"
 import recipeService from "../services/recipeService"
 import { type NewIngredient, type NewRecipe, type NewRecipeIngredientRelation, type Recipe } from "../types"
 
-const RecipeAddition = () => {
+const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   const [recipeName, setRecipeName] = useState('')
   const [recipeIngredients, setRecipeIngredients] = useState<NewIngredient[]>([])
   const [currentIngredient, setCurrentIngredient] = useState('')
   const [recipeInstructions, setRecipeInstructions] = useState('')
-  const [recipeState, setRecipeState] = useState('home')
+  const [recipeState, setRecipeState] = useState('name')
 
   const handleIngredientAddition = (event: React.SyntheticEvent) => {
     event.preventDefault()
@@ -89,17 +89,10 @@ const RecipeAddition = () => {
           console.error('error adding relation', error)
         }
       }
+      alertChange()
     }
   }
-  if (recipeState === 'home') {
-    return (
-      <div>
-        <button type="button" onClick={() => setRecipeState('name')}>
-           add a new recipe!
-        </button>
-      </div>
-    )
-  }
+
   if (recipeState === 'name') {
     return (
     <div className="ingredientdiv">
@@ -116,7 +109,7 @@ const RecipeAddition = () => {
           </label>
         </form>
         <button type="button" onClick={() => setRecipeState('ingredients')}>
-          edit ingredients
+          add ingredients
         </button>
       <img className="book" src="../designs/bookclosed.png"></img>
     </div>
@@ -136,7 +129,7 @@ const RecipeAddition = () => {
               onChange={(event) => setCurrentIngredient(event.target.value)} 
             />
           </label>
-          <button type='submit'>add</button>
+          <button type='submit'>add ingredient</button>
         </form>
         <ul>
           {recipeIngredients.map(ingredient =>
@@ -167,7 +160,7 @@ const RecipeAddition = () => {
             onChange={(event) => setRecipeInstructions(event.target.value)} 
           />
         </label>
-        <button type='submit'>add</button>
+        <button type='submit'>save recipe</button>
       </form>
       <button type="button" onClick={() => setRecipeState('ingredients')}>
         edit ingredients

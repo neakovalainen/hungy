@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import RecipeAddition from "../components/RecipeAddition"
 import recipeService from "../services/recipeService"
 import { type Recipe } from "../types"
+import Dropdown from "../components/Dropdown"
 
 const RecipePage = ({ loggedIn }: {loggedIn: boolean}) => {
   const [showAddition, setShowAddition] = useState(false)
@@ -17,17 +18,26 @@ const RecipePage = ({ loggedIn }: {loggedIn: boolean}) => {
       }
     }
     fetchRecipes()
-  }, [loggedIn])
+  }, [showAddition])
 
+  const leaveAdditionPage = () => {
+    setShowAddition(false)
+  }
   if (!showAddition) {
     return (
-      <div>
+      <div id="recipepage">
+        <h1>
+          Saved Recipes
+        </h1>
         <button type="button" onClick={() => setShowAddition(true)}>
            add a new recipe!
         </button>
-        <ul>
+        <ul className="recipe_list">
           {recipes.map(recipe =>
-            <li key={recipe.id}>{recipe.name}</li>
+            <li className="recipe_element" key={recipe.id}>
+              {recipe.name}
+              <Dropdown recipe={recipe}/>
+            </li>
           )}
         </ul>
       </div>
@@ -35,7 +45,7 @@ const RecipePage = ({ loggedIn }: {loggedIn: boolean}) => {
   } else {
     return (
       <div>
-        <RecipeAddition />
+        <RecipeAddition alertChange={leaveAdditionPage}/>
       </div>
     )
   }

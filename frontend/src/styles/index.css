@@ -17,7 +17,7 @@ button {
   padding: 0.5% 1%;
   font-size: 105%;
   font-family: "Redaction", serif;
-  color: #16131F;
+  color: #38304e;
 }
 
 button:hover {
@@ -149,6 +149,10 @@ p {
   height: 500px;
 }
 
+#recipepage {
+  
+}
+
 .recipe_textarea {
   background-color: #F0D9E4;
   color: #16131F;
@@ -159,4 +163,47 @@ p {
   margin-top: 3%;
   width: 40rem;
   height: 6rem;
+}
+
+.recipe_list {
+  list-style-type: none;
+  width: 80%;
+  height: fit-content;
+}
+
+.recipe_element {
+  margin: 1%;
+  background-color: #F0D9E4;
+  padding: 4%;
+  border: 0.3rem solid #E1C1D1 ;
+  border-radius: 1rem;
+  color: #38304e;
+  font-family: "Redaction", serif;
+  font-size: 140%;
+}
+
+.recipe_button {
+  margin: 0;
+  position: relative;
+  left: 10%;
+  bottom: 0%;
+  width: 7%;
+  height: 10%;
+  font-size: 70%;
+  overflow: hidden;
+}
+
+.recipepage_header {
+  font-family: "Pinyon Script", cursive;
+
+}
+
+.recipedetail_header {
+  font-family: "Pinyon Script", cursive;
+  text-decoration: underline;
+  font-size: 170%;
+}
+
+#recipedetail_div {
+  padding: 5%;
 }

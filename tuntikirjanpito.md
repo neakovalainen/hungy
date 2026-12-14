@@ -1,7 +1,11 @@
 # timelogs for the project and daily logs on what I did (or tried to do)
 
 ## 14.12.2026
-I will try to get 30 hours this week done, so that I would be at 100 hours before winterbreak. I have been fixing bugs and cleaning the ui so far and am now doing proper error messages for frontend. Once those are done I'll do some kind of confirmation messages!
+I will try to get 30 hours this week done, so that I would be at 100 hours before winterbreak. I have been fixing bugs and cleaning the ui so far and am now doing proper error messages for frontend. Once those are done I'll do some kind of confirmation messages! <br>
+I got the error messages done yayy!! I also did deletion for ingredients and an animation for when you add a new one :33 <br>
+I had quite a long day today, but I will try to get at least 5 hours done tomorrow!! I think the priority is now to add the have/no have field to ingredients so that it is possible to filter them and the recepies based on what ingredients one has. Not sure if i will be adding amounts? They would be kinda pain to track i think...
+hours today: 9h 3min
+### hours total: 79h 49min
 
 ## 11.12.2026
 A lot of yesterday went into debugging, but I was able to start the recipe listing page. I will continue that today and once i get it done-ish, I want to start cleaning and correcting frontend error handling.

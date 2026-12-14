@@ -150,7 +150,7 @@ p {
 }
 
 #recipepage {
-  
+  text-align: center;
 }
 
 .recipe_textarea {
@@ -169,12 +169,14 @@ p {
   list-style-type: none;
   width: 80%;
   height: fit-content;
+  margin-inline: auto;
+  padding-left: 0;
 }
 
 .recipe_element {
   margin: 1%;
   background-color: #F0D9E4;
-  padding: 4%;
+  padding-left: 3%;
   border: 0.3rem solid #E1C1D1 ;
   border-radius: 1rem;
   color: #38304e;
@@ -184,18 +186,41 @@ p {
 
 .recipe_button {
   margin: 0;
-  position: relative;
-  left: 10%;
-  bottom: 0%;
-  width: 7%;
-  height: 10%;
+  width: auto;
+  height: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 70%;
-  overflow: hidden;
+  text-decoration: underline;
+}
+
+#recipebutton_placement {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .recipepage_header {
   font-family: "Pinyon Script", cursive;
 
+}
+
+#recipedetails {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-bottom: 5%;
+  padding-left: 0%;
+  padding-right: 5%;
+}
+
+#recipedetail_ingredients {
+  flex: 1 1 12rem;
+}
+
+#recipedetail_instructions {
+  flex: 1 1 12rem;
 }
 
 .recipedetail_header {
@@ -206,4 +231,22 @@ p {
 
 #recipedetail_div {
   padding: 5%;
+}
+
+#instructionfont {
+  font-family: "Redaction", serif;
+  color: #16131F;
+  font-size: 100%;
+}
+
+#recipe_ingredientlist {
+  width: fit-content;
+  margin: 0 auto;
+  padding-left: 1em;
+  text-align: left;
+  list-style-position: outside;
+}
+
+#recipe_ingredientlist li {
+  text-align: left;
 }

@@ -11,11 +11,14 @@ const Dropdown = ({ recipe }: {recipe: Recipe}) => {
 
   return (
     <div>
-      {open ? 
-        <button className="recipe_button" onClick={Open}>less</button>
-      :
-        <button className="recipe_button" onClick={Open}>details</button>
-      }
+      <div id="recipebutton_placement">
+        <h3>{recipe.name}</h3>
+        {open ? 
+          <button className="recipe_button" onClick={Open}>less</button>
+        :
+          <button className="recipe_button" onClick={Open}>details</button>
+        }
+      </div>
       {open ? (
         <RecipeDetails recipe={recipe}/>
       ) : null}

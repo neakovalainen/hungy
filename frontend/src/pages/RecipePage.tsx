@@ -35,7 +35,6 @@ const RecipePage = ({ loggedIn }: {loggedIn: boolean}) => {
         <ul className="recipe_list">
           {recipes.map(recipe =>
             <li className="recipe_element" key={recipe.id}>
-              {recipe.name}
               <Dropdown recipe={recipe}/>
             </li>
           )}

@@ -4,7 +4,7 @@ import recipeService from "../services/recipeService"
 import { type Recipe } from "../types"
 import Dropdown from "../components/Dropdown"
 
-const RecipePage = ({ loggedIn }: {loggedIn: boolean}) => {
+const RecipePage = () => {
   const [showAddition, setShowAddition] = useState(false)
   const [recipes, setRecipes] = useState<Recipe[]>([])
 
@@ -29,8 +29,8 @@ const RecipePage = ({ loggedIn }: {loggedIn: boolean}) => {
         <h1>
           Saved Recipes
         </h1>
-        <button type="button" onClick={() => setShowAddition(true)}>
-           add a new recipe!
+        <button id="to_recipe_form" type="button" onClick={() => setShowAddition(true)}>
+           + create new
         </button>
         <ul className="recipe_list">
           {recipes.map(recipe =>

@@ -10,6 +10,13 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   const [recipeInstructions, setRecipeInstructions] = useState('')
   const [recipeState, setRecipeState] = useState('name')
 
+  const saveName = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      setRecipeName(event.currentTarget.value)
+      setRecipeState('ingredients')
+    }
+  }
   const handleIngredientAddition = (event: React.SyntheticEvent) => {
     event.preventDefault()
     setRecipeIngredients((prev) => [...prev, { name: currentIngredient }])
@@ -96,20 +103,22 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   if (recipeState === 'name') {
     return (
     <div className="ingredientdiv">
-      <h1>Save a new recipe~~</h1>
+      <h1>Create a new recipe~~</h1>
       <p>What is the name of the recipe? (˶ᵔ ᵕ ᵔ˶)</p>
         <form>
           <label>
             <input
+              id="name_input"
               type='text'
               placeholder="carrot cake"
               value={recipeName}
-              onChange={(event) => setRecipeName(event.target.value)} 
+              onKeyDown={saveName}
+              onChange={(event) => setRecipeName(event.target.value)}
             />
           </label>
         </form>
         <button type="button" onClick={() => setRecipeState('ingredients')}>
-          add ingredients
+          ingredients
         </button>
       <img className="book" src="../designs/bookclosed.png"></img>
     </div>
@@ -119,7 +128,7 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
     return (
     <div className="ingredientdiv">
       <h1>Save a new recipe~~</h1>
-      <p>Add ingredients one by one:</p>
+      <p>Add ingredients one by one ദ്ദി◝ ⩊ ◜.ᐟ</p>
         <form onSubmit={handleIngredientAddition}>
           <label>
             <input
@@ -129,7 +138,7 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
               onChange={(event) => setCurrentIngredient(event.target.value)} 
             />
           </label>
-          <button type='submit'>add ingredient</button>
+          <button id="ingredient_button" type='submit'>✚</button>
         </form>
         <ul>
           {recipeIngredients.map(ingredient =>
@@ -137,10 +146,10 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
           )}
         </ul>
         <button type="button" onClick={() => setRecipeState('name')}>
-          edit name
+          back
         </button>
         <button type="button" onClick={() => setRecipeState('instructions')}>
-          edit instructions
+          instructions
         </button>
       <img className="book" src="../designs/bookopen.png"></img>
     </div>

@@ -54,5 +54,4 @@ recipeRouter.post('/relation', identifyUser, async (request: Request, response: 
   }
 })
 
-
 export default recipeRouter

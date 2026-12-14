@@ -252,3 +252,24 @@ p {
 #recipe_ingredientlist li {
   text-align: left;
 }
+
+#to_recipe_form {
+  background: transparent;
+  color: #F0D9E4;
+  font-size: 140%;
+  /* text-decoration: underline; */
+  display: block;
+  margin-left: 10%;
+  margin-right: auto;
+  margin-bottom: 0%;
+}
+
+#to_recipe_form:hover {
+  color: #C1A0AC;
+}
+
+/* #ingredient_button {
+  background: transparent;
+  color: #F0D9E4;
+  font-size: 120%;
+} */

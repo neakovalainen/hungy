@@ -7,6 +7,7 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
   const [newIngredient, setNewIngredient] = useState('')
   const [ingredients, setIngredients] = useState<Ingredient[]>([])
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [imageState, setImageState] = useState('closedfridge')
 
   useEffect(() => {
     const fetchIngredients = async () => {
@@ -29,6 +30,10 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
       const added = await ingredientService.addNew({ name: newIngredient })
       setIngredients(ingredients.concat(added))
       setNewIngredient('')
+      setImageState('openfridge')
+      setTimeout(() => {
+        setImageState('closedfridge')
+      }, 500)
     } catch (error) {
       setErrorMessage('error occurred when adding a new ingredient')
       setTimeout(() => {
@@ -39,7 +44,7 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
 
   const deleteIngredient = async (ingredient: Ingredient, event: React.SyntheticEvent) => {
     event.preventDefault()
-    if (window.confirm(`are you sure you want to remove this ${ingredient.name}?`)) {
+    if (window.confirm(`are you sure you want to remove ${ingredient.name}?`)) {
       try {
         await ingredientService.remove({ deletingIngredient: ingredient})
         setIngredients(ingredients.filter(ingredientToFilter => ingredientToFilter.id !== ingredient.id))
@@ -51,6 +56,10 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
       }
     }
   }
+
+  // const editIngredient = async () => {
+
+  // }
 
   return (
     <div className='ingredientdiv'>
@@ -75,7 +84,9 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
           )}
         </ul>
       <div>
-        <img className="fridge" src="../designs/closedfridge.png"></img>
+        {imageState === 'closedfridge'
+        ?<img className="fridge" src="../designs/closedfridge.png"></img>
+        : <img className="fridge" src="../designs/openfridge.png"></img>}
       </div>
     </div>
   )

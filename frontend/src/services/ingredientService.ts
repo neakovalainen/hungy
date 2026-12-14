@@ -19,11 +19,16 @@ const addNew = async (object: NewIngredient) => {
 const remove = async ({deletingIngredient}: {deletingIngredient: Ingredient}) => {
   return await axios
     .delete<Ingredient>(`${baseUrl}/${deletingIngredient.id}`, getAuth())
-    .then()
+}
+
+const edit = async (alteredIngredient: Ingredient) => {
+  return await axios
+    .put(`${baseUrl}/${alteredIngredient.id}`, alteredIngredient)
 }
 
 export default {
   getAll,
   addNew,
-  remove
+  remove,
+  edit
 }

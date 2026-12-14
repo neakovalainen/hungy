@@ -36,6 +36,22 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
       }, 4000)
     }
   }
+
+  const deleteIngredient = async (ingredient: Ingredient, event: React.SyntheticEvent) => {
+    event.preventDefault()
+    if (window.confirm(`are you sure you want to remove this ${ingredient.name}?`)) {
+      try {
+        await ingredientService.remove({ deletingIngredient: ingredient})
+        setIngredients(ingredients.filter(ingredientToFilter => ingredientToFilter.id !== ingredient.id))
+      } catch {
+        setErrorMessage(`Failed to delete ${ingredient.name}`)
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 4000)
+      }
+    }
+  }
+
   return (
     <div className='ingredientdiv'>
       <ErrorMessage message={errorMessage} />
@@ -52,7 +68,10 @@ const IngredientPage = ({ loggedIn }: {loggedIn: boolean}) => {
         </form>
         <ul>
           {ingredients.map(ingredient =>
-            <li className="ingredient" key={ingredient.id}>{ingredient.name}</li>
+            <li className="ingredient" key={ingredient.id}>
+              {ingredient.name} 
+              <button onClick={(event) => deleteIngredient(ingredient, event)}> delete </button>
+            </li>
           )}
         </ul>
       <div>

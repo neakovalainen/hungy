@@ -1,10 +1,10 @@
-import express, {request, type Request, type Response} from 'express'
+import express, {type Request, type Response} from 'express'
 import ingredientService from '../db_services/ingredientService.ts'
 import identifyUser from '../middlewares/identifyUser.ts'
 
 const ingredientRouter = express.Router()
 
-ingredientRouter.get('/:id', identifyUser, async (_request: Request, response: Response) => {
+ingredientRouter.get('/:id', identifyUser, async (request: Request, response: Response) => {
   const id = request.params.id as unknown as number | undefined
   const data = await ingredientService.getIngredient(id)
   if (data) {
@@ -36,6 +36,12 @@ ingredientRouter.post('/', identifyUser, async (request: Request, response: Resp
   } catch (error) {
     return response.status(400).json({ error })
   }
+})
+
+ingredientRouter.delete('/:id', identifyUser ,async (request: Request, response: Response) => {
+  const id = request.params.id as unknown as number | undefined
+  await ingredientService.deleteIngredient(id)
+  return response.status(204).end()
 })
 
 export default ingredientRouter

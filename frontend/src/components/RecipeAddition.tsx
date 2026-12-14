@@ -2,6 +2,7 @@ import { useState } from "react"
 import ingredientService from "../services/ingredientService"
 import recipeService from "../services/recipeService"
 import { type NewIngredient, type NewRecipe, type NewRecipeIngredientRelation, type Recipe } from "../types"
+import ErrorMessage from "./ErrorMessage"
 
 const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   const [recipeName, setRecipeName] = useState('')
@@ -10,7 +11,6 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   const [recipeInstructions, setRecipeInstructions] = useState('')
   const [recipeState, setRecipeState] = useState('name')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-
 
   const saveName = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
@@ -55,9 +55,8 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
           }, 4000)
         }
       }
-    } else { 
-      // loop through all ingredients added to the recipe and check
-      // whether they have been added before or not
+    } else {
+      // check whether they have been added before or not
       for (let i = 0; i < recipeIngredients.length; i++) {
         for (let j = 0; j < already_added.length; j++) {
           // breaks the inner loop to check whether the next ingredient to be added
@@ -88,7 +87,10 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
       recipe_to_add = await recipeService.addNew(recipe)
     } catch (error) {
       worked = false
-      console.error('error adding recipe', error)
+      setErrorMessage('Failed to add the recipe')
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 4000)
     }
     if (worked) {
       console.log('all ingredient ids', added_ingredient_ids)
@@ -101,6 +103,10 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
           console.log('relation to be added:', relation)
           await recipeService.addRecipeIngredientRelation(relation)
         } catch (error) {
+          setErrorMessage('Server error, please try again')
+          setTimeout(() => {
+            setErrorMessage(null)
+          }, 4000)
           console.error('error adding relation', error)
         }
       }
@@ -168,6 +174,7 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
     <div className="ingredientdiv">
       <h1>Save a new recipe~~</h1>
       <p>Please write clear instructions for your recipe!</p>
+      <ErrorMessage message={errorMessage} />
       <form onSubmit={saveRecipe}>
         <label>
           <textarea

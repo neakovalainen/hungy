@@ -21,8 +21,17 @@ const addIngredient = async (ingredient: Request["body"]) => {
   return added_ingredient
 }
 
+const deleteIngredient = async (id: number | undefined) => {
+  await Ingredient.destroy({
+    where: {
+      id: id
+    }
+  })
+}
+
 export default {
   getIngredient,
   getIngredients,
-  addIngredient
+  addIngredient,
+  deleteIngredient
 }

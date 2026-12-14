@@ -3,57 +3,27 @@ import jwt from 'jsonwebtoken'
 import userService from '../db_services/userService.ts'
 import type { extendedJwtPayload } from '../types.ts'
 import recipeService from '../db_services/recipeService.ts'
+import identifyUser from '../middlewares/identifyUser.ts'
 
 const recipeRouter = express.Router()
 
-const extractToken = (request: Request) => {
-  const authorization = request.get('authorization')
-  if ( authorization && authorization.startsWith('Bearer ')) {
-    return authorization.replace('Bearer ', '')
+recipeRouter.get('/', identifyUser, async (request, response) => {
+  if (!request.user) {
+    return response.status(400).json({ error: 'user not found'})
   }
-  return ''
-}
-
-recipeRouter.get('/', async (request, response) => {
-  if (!process.env.SECRET) {
-    return response.status(400)
-  }
-  const token = jwt.verify(extractToken(request), process.env.SECRET) as extendedJwtPayload
-  console.log('token accepted', token)
-  if (!token.id) {
-    return response.status(401).json({ error: 'invalid token....'})
-  }
-
-  const user = await userService.getUser(token.id)
-  if (!user) {
-    return response.status(401).json({ error: 'user not found' })
-  }  
-  const data = await recipeService.getRecipes(user.id)
+  const data = await recipeService.getRecipes(request.user.id)
   return response.json(data)
 })
 
 
-recipeRouter.post('/', async (request: Request, response: Response) => {
-  console.log('at reciperouter post')
-  if (!process.env.SECRET) {
-    return response.status(400)
+recipeRouter.post('/', identifyUser, async (request: Request, response: Response) => {
+  if (!request.user) {
+    return response.status(401).json({ error: 'unauthorized'})
   }
-
-  const token = jwt.verify(extractToken(request), process.env.SECRET) as extendedJwtPayload
-  console.log('token recipe paikassa', token)
-  if (!token.id) {
-    return response.status(401).json({ error: 'invalid token....'})
-  }
-
-  const user = await userService.getUser(token.id)
-  if (!user) {
-    return response.status(401).json({ error: 'user not found' })
-  }
-
   const recipe = {
     name: request.body.name,
     instructions: request.body.instructions,
-    user_id: user.id
+    user_id: request.user.id
   }
 
   try {
@@ -66,7 +36,10 @@ recipeRouter.post('/', async (request: Request, response: Response) => {
   }
 })
 
-recipeRouter.post('/relation', async (request: Request, response: Response) => {
+recipeRouter.post('/relation', identifyUser, async (request: Request, response: Response) => {
+  if (!request.user) {
+    return response.status(401).json({ error: 'unauthorized'})
+  }
   console.log('came to relation part of router!')
   const relation = {
     recipe_id: request.body.recipe_id,

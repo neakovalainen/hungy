@@ -10,3 +10,12 @@ export interface UserType {
 }
 
 export type NewUser = Omit<UserType, 'id'>
+
+declare global {
+  namespace Express {
+    interface Request {
+      token?: string | undefined,
+      user?: UserType | undefined
+    }
+  }
+}

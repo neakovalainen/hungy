@@ -8,6 +8,8 @@ import path from 'path'
 
 import { createRequire } from 'module'
 import { startDatabase } from './utils/db.ts'
+import identifyUser from './middlewares/identifyUser.ts'
+import extractToken from './middlewares/tokenextractor.ts'
 
 const require = createRequire(import.meta.url)
 
@@ -17,9 +19,11 @@ const PORT = 3001
 const app = express()
 app.use(express.json())
 app.use(express.static('dist'))
-app.use('/api/ingredients', ingredientRouter)
 app.use('/api/users', userRouter)
 app.use('/api/login', loginRouter)
+app.use(extractToken)
+app.use(identifyUser)
+app.use('/api/ingredients', ingredientRouter)
 app.use('/api/recipes', recipeRouter)
 app.get('/ping', (_request, response) => {
   console.log('pingeddd')

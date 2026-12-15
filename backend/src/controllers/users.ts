@@ -26,7 +26,6 @@ userRouter.post('/', async (request: Request, response: Response) => {
   }
   const hashedPassword = await bcrypt.hash(request.body.password, 10)
   const username_availability = await userService.getUserByUsername(request.body.username)
-  console.log('username_availability', username_availability)
   if (username_availability) {
     return response.status(400).json({ error: 'username already taken' })
   }

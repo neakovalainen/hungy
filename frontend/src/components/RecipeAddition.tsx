@@ -93,14 +93,12 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
       }, 4000)
     }
     if (worked) {
-      console.log('all ingredient ids', added_ingredient_ids)
       for (let i = 0; i < added_ingredient_ids.length; i++) {
         const relation: NewRecipeIngredientRelation = {
           recipe_id: recipe_to_add.id,
           ingredient_id: added_ingredient_ids[i],
         }
         try {
-          console.log('relation to be added:', relation)
           await recipeService.addRecipeIngredientRelation(relation)
         } catch (error) {
           setErrorMessage('Server error, please try again')

@@ -13,7 +13,6 @@ const getUsers = async () => {
 }
 
 const getUserByUsername = async (body: Request["body"]) => {
-  console.log('BODYYYYY', body)
   const user = await User.findOne({
     where: {
       username: body
@@ -24,7 +23,6 @@ const getUserByUsername = async (body: Request["body"]) => {
 
 const addUser = async (user: UserType) => {
   const response = await User.create(user)
-  console.log('came to backservices')
   return response
 }
 

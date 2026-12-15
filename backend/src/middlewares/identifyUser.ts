@@ -12,7 +12,6 @@ const identifyUser = async (request: Request, response: Response, next: NextFunc
   }
   if (request.token) {
     const token = jwt.verify(request.token, process.env.SECRET) as unknown as extendedJwtPayload
-    console.log('token accepted', token)
     if (!token.id) {
       return response.status(401).json({ error: 'invalid token....'})
     }

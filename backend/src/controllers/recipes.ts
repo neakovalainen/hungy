@@ -1,6 +1,7 @@
 import express, {type Request, type Response} from 'express'
 import recipeService from '../db_services/recipeService.ts'
 import identifyUser from '../middlewares/identifyUser.ts'
+import ingredientService from '../db_services/ingredientService.ts'
 
 const recipeRouter = express.Router()
 
@@ -25,26 +26,30 @@ recipeRouter.post('/', identifyUser, async (request: Request, response: Response
 
   try {
     const data = await recipeService.addRecipe(recipe)
-    console.log('added recipe!!!! succesfully??')
-    console.log('data', data)
     return response.json(data)
   } catch (error) {
     return response.status(400).json({ error })
   }
 })
 
+recipeRouter.delete('/:id', identifyUser, async (request: Request, response: Response) => {
+  const id = request.params.id as unknown as number | undefined
+  await recipeService.deleteRecipe(id)
+  await recipeService.deleteRelation(id)
+  return response.status(204).end()
+})
+
+
 recipeRouter.post('/relation', identifyUser, async (request: Request, response: Response) => {
   if (!request.user) {
     return response.status(401).json({ error: 'unauthorized'})
   }
-  console.log('came to relation part of router!')
   const relation = {
     recipe_id: request.body.recipe_id,
     ingredient_id: request.body.ingredient_id
   }
   try {
     const data = await recipeService.addRelation(relation)
-    console.log('added relation maaaybe successfully??')
     return response.json(data)
   } catch (error) {
     return response.status(400).json({ error })

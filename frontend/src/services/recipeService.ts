@@ -22,8 +22,14 @@ const addRecipeIngredientRelation = async (object: NewRecipeIngredientRelation) 
     .then(response => response.data)
 }
 
+const remove = async ({deletingRecipe}:{deletingRecipe: Recipe}) => {
+  return await axios
+    .delete<Recipe>(`${baseUrl}/${deletingRecipe.id}`, getAuth())
+}
+
 export default {
   getAll,
   addNew,
-  addRecipeIngredientRelation
+  addRecipeIngredientRelation,
+  remove
 }

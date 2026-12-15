@@ -1,5 +1,8 @@
 # timelogs for the project and daily logs on what I did (or tried to do)
 
+## 15.12.2026
+Because I had a really long day yesterday, I feel like I won't be getting much done today. If I could get like 4-5 hours done, that would be enough for me. I think my main focus is doing deletion for recipes, and after that the database change for ingredients, so that after that i can edit ingredients as well as recipes.
+
 ## 14.12.2026
 I will try to get 30 hours this week done, so that I would be at 100 hours before winterbreak. I have been fixing bugs and cleaning the ui so far and am now doing proper error messages for frontend. Once those are done I'll do some kind of confirmation messages! <br>
 I got the error messages done yayy!! I also did deletion for ingredients and an animation for when you add a new one :33 <br>

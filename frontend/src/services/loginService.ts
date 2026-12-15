@@ -10,7 +10,6 @@ export const setToken = (createToken: string) => {
 
 export const getAuth = () => {
   const token = window.localStorage.getItem('bearerToken')
-  console.log('ing getauth service, token:', token)
   const config = {
     headers: { Authorization: token}
   }
@@ -18,8 +17,6 @@ export const getAuth = () => {
 }
 
 const login = async (loginInfo: NewUser) => {
-  console.log('servicessa', loginInfo)
-  //console.log('token', token)
   return axios
     .post<UserAndToken>(baseUrl, loginInfo)
     .then(response => response.data)

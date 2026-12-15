@@ -32,7 +32,7 @@ export const startDatabase = async () => {
   try {
     await sequelize.authenticate()
     await runMigrations()
-    console.log('authentication and migrations maybe successful')
+    console.log('authentication and migrations successful')
   } catch (error) {
     console.error('unable to connect because of: ', error)
   }

@@ -18,6 +18,14 @@ const addRecipe = async (recipe: Request["body"]) => {
   return added_recipe
 }
 
+const deleteRecipe = async (id: number | undefined) => {
+  await Recipe.destroy({
+    where: {
+      id: id
+    }
+  })
+}
+
 const addRelation = async (relation: Request["body"]) => {
   const added_relation = await RecipeRelation.create({
     ...relation
@@ -25,8 +33,18 @@ const addRelation = async (relation: Request["body"]) => {
   return added_relation
 }
 
+const deleteRelation = async (id: number | undefined) => {
+  await RecipeRelation.destroy({
+    where: {
+      recipe_id: id
+    }
+  })
+}
+
 export default {
   getRecipes,
   addRecipe,
-  addRelation
+  deleteRecipe,
+  addRelation,
+  deleteRelation
 }

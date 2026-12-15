@@ -4,7 +4,6 @@ const baseUrl = '/api/ingredients'
 import {getAuth} from './loginService'
 
 const getAll = async () => {
-  console.log('curr_user', getAuth())
   return await axios
     .get<Ingredient[]>(baseUrl, getAuth())
     .then(response => response.data)

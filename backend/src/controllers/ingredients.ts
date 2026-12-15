@@ -38,7 +38,7 @@ ingredientRouter.post('/', identifyUser, async (request: Request, response: Resp
   }
 })
 
-ingredientRouter.delete('/:id', identifyUser ,async (request: Request, response: Response) => {
+ingredientRouter.delete('/:id', identifyUser, async (request: Request, response: Response) => {
   const id = request.params.id as unknown as number | undefined
   await ingredientService.deleteIngredient(id)
   return response.status(204).end()

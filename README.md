@@ -20,4 +20,5 @@ feeling hungry? don't know what to eat, even though your kitchen is full? worry 
 
 ### other 
 This project has been on my to-do list/existed in my mind as an idea for the last couple years. I'm finally actually starting it to get credits (10) for the course Full stack project (CSM141093). I'm starting this project on 16th of november, and the plan is to finish during january. 
-All art shown in the website has been created by me, and no AI has been used to make or edit them in any way. 
+#### use of AI
+All art shown in the website has been created by me, and no AI has been used to make/edit/inspire them in any way. I have used claude only in situations where I got stuck with a problem or a bug. In those cases I told it what the problem is and how I should procees. So no code has been copied from it as given, but in a way that I have edited it to my needs or only taken inspiration of it.

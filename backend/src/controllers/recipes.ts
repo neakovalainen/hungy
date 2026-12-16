@@ -1,7 +1,6 @@
 import express, {type Request, type Response} from 'express'
 import recipeService from '../db_services/recipeService.ts'
 import identifyUser from '../middlewares/identifyUser.ts'
-import ingredientService from '../db_services/ingredientService.ts'
 
 const recipeRouter = express.Router()
 
@@ -13,6 +12,13 @@ recipeRouter.get('/', identifyUser, async (request, response) => {
   return response.json(data)
 })
 
+recipeRouter.post('/:id/ingredients', identifyUser, async (request: Request, response: Response) => {
+  if (!request.user) {
+    return response.status(400).json({ error: 'user not found'})
+  }
+  const data = await recipeService.getRecipeIngredients(request.body)
+  return response.json(data)
+})
 
 recipeRouter.post('/', identifyUser, async (request: Request, response: Response) => {
   if (!request.user) {
@@ -41,6 +47,7 @@ recipeRouter.delete('/:id', identifyUser, async (request: Request, response: Res
 
 
 recipeRouter.post('/relation', identifyUser, async (request: Request, response: Response) => {
+  console.log('came to relation backend')
   if (!request.user) {
     return response.status(401).json({ error: 'unauthorized'})
   }

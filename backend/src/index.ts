@@ -5,7 +5,7 @@ import loginRouter from './controllers/login.ts'
 import recipeRouter from './controllers/recipes.ts'
 
 import path from 'path'
-
+import models from './models/all.ts'
 import { createRequire } from 'module'
 import { startDatabase } from './utils/db.ts'
 import identifyUser from './middlewares/identifyUser.ts'
@@ -37,6 +37,7 @@ app.get('/{*_}', (_request, response) => {
 
 const start = async () => {
   await startDatabase()
+  models.sync()
   app.listen(PORT, () => {
     console.log(`server is running on ${PORT}`)
   })

@@ -16,12 +16,14 @@ RecipeRelation.init({
   recipe_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    references: { model: 'recipes', key: 'id'}
+    references: { model: 'recipes', key: 'id'},
+    onDelete: 'CASCADE'
   },
   ingredient_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    references: { model: 'ingredients', key: 'id'}
+    references: { model: 'ingredients', key: 'id'},
+    onDelete: 'CASCADE'
   }
 }, {
   sequelize,

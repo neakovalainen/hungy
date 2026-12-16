@@ -1,3 +1,4 @@
+import { Ingredient } from '../models/ingredientModel.ts'
 import { Recipe } from '../models/recipeModel.ts'
 import { RecipeRelation } from '../models/reciperelationModel.ts'
 import { type Request } from 'express'
@@ -41,10 +42,26 @@ const deleteRelation = async (id: number | undefined) => {
   })
 }
 
+const getRecipeIngredients = async (recipe: Request["body"]) => {
+  console.log('DID IT EVEN COME HEREEEE')
+  const recipes = await Recipe.findByPk(recipe.id, {
+    attributes: {
+      exclude: ['userId', 'user_id']
+    },
+    include: {
+      model: Ingredient,
+      attributes: ['name'],
+      through: {attributes: []}
+    }})
+  console.log(recipes)
+  return recipes
+}
+
 export default {
   getRecipes,
   addRecipe,
   deleteRecipe,
   addRelation,
-  deleteRelation
+  deleteRelation,
+  getRecipeIngredients
 }

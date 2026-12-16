@@ -1,7 +1,12 @@
 # timelogs for the project and daily logs on what I did (or tried to do)
 
+## 16.12.2026
+Today I will do the possibility to edit recipes! I will probably get like 4? hours done.
+
 ## 15.12.2026
-Because I had a really long day yesterday, I feel like I won't be getting much done today. If I could get like 4-5 hours done, that would be enough for me. I think my main focus is doing deletion for recipes, and after that the database change for ingredients, so that after that i can edit ingredients as well as recipes.
+Because I had a really long day yesterday, I feel like I won't be getting much done today. If I could get like 4-5 hours done, that would be enough for me. I think my main focus is doing deletion for recipes, and after that the database change for ingredients, so that after that i can edit ingredients as well as recipes. <br>
+hours today: 4h 6min
+### hours total: 83h 55min
 
 ## 14.12.2026
 I will try to get 30 hours this week done, so that I would be at 100 hours before winterbreak. I have been fixing bugs and cleaning the ui so far and am now doing proper error messages for frontend. Once those are done I'll do some kind of confirmation messages! <br>

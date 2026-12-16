@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { Recipe, NewRecipe, RecipeIngredients, NewRecipeIngredientRelation } from '../types'
+import { type Recipe, type NewRecipe, type RecipeIngredients, type NewRecipeIngredientRelation } from '../types'
 const baseUrl = '/api/recipes'
 
 import {getAuth} from './loginService'
@@ -10,6 +10,12 @@ const getAll = async () => {
     .then(response => response.data)  
 }
 
+const getIngredients = async (recipe: Recipe) => {
+  return await axios
+    .post(`${baseUrl}/${recipe.id}/ingredients`, recipe, getAuth())
+    .then(response => response.data)
+}
+
 const addNew = async (object: NewRecipe) => {
   return await axios
     .post<Recipe>(baseUrl, object, getAuth())
@@ -18,7 +24,7 @@ const addNew = async (object: NewRecipe) => {
 
 const addRecipeIngredientRelation = async (object: NewRecipeIngredientRelation) => {
   return await axios
-    .post<RecipeIngredients>('/api/recipes/relation', object)
+    .post<RecipeIngredients>('/api/recipes/relation', object, getAuth())
     .then(response => response.data)
 }
 
@@ -29,6 +35,7 @@ const remove = async ({deletingRecipe}:{deletingRecipe: Recipe}) => {
 
 export default {
   getAll,
+  getIngredients,
   addNew,
   addRecipeIngredientRelation,
   remove

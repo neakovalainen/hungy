@@ -67,7 +67,6 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
             break
           }
         }
-        // if the ingredient has not been added before, add it to db
         if (!alreadyExists) {
           try {
             const added = await ingredientService.addNew(recipeIngredients[i])
@@ -115,6 +114,7 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   if (recipeState === 'name') {
     return (
     <div className="ingredientdiv">
+      <button onClick={() => alertChange()}>back to recipes</button>
       <h1>Create a new recipe~~</h1>
       <p>What is the name of the recipe? (˶ᵔ ᵕ ᵔ˶)</p>
         <form>
@@ -139,6 +139,7 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   if (recipeState === 'ingredients' ) {
     return (
     <div className="ingredientdiv">
+      <button onClick={() => alertChange()}>back to recipes</button>
       <h1>Save a new recipe~~</h1>
       <p>Add ingredients one by one ദ്ദി◝ ⩊ ◜.ᐟ</p>
         <form onSubmit={handleIngredientAddition}>
@@ -170,6 +171,7 @@ const RecipeAddition = ({alertChange}: {alertChange: () => void}) => {
   if (recipeState === 'instructions') {
     return (
     <div className="ingredientdiv">
+      <button onClick={() => alertChange()}>back to recipes</button>
       <h1>Save a new recipe~~</h1>
       <p>Please write clear instructions for your recipe!</p>
       <ErrorMessage message={errorMessage} />

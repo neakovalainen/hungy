@@ -40,3 +40,8 @@ export type NewIngredient = Omit<Ingredient, 'id'>
 export type NewUser = Omit<User, 'id'>
 
 export type NewRecipeIngredientRelation = Omit<RecipeIngredientRelation, 'id'>
+
+export interface RecipeAndDeleteprops {
+  recipe: Recipe,
+  alertDelete: () => void,
+}

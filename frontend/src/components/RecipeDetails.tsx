@@ -1,16 +1,38 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import recipeService from "../services/recipeService"
 import type { Recipe } from "../types"
 import ErrorMessage from "./ErrorMessage"
+import InstructionText from "./InstructionText"
+import InstructionEdit from "./InstructionEdit"
 
-const RecipeDetails = ({recipe}: {recipe: Recipe}) => {
+const RecipeDetails = ({recipe, alertDelete}: {recipe: Recipe; alertDelete: () => void}) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [recipeIngredients, setRecipeIngredients] = useState<string[]>([])
+  const [editView, setEditView] = useState<boolean>(false)
 
+  useEffect(() => {
+    const fetchRecipeIngredients = async () => {
+      try {
+        const recipes = await recipeService.getIngredients(recipe)
+        const names = recipes.ingredients.map((ingredient: { name: string }) => 
+          ingredient.name
+        )
+        setRecipeIngredients(names)
+      } catch {
+        setErrorMessage(`Failed to fetch ingredients for ${recipe.name}`)
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 4000)  
+      }
+    }
+    fetchRecipeIngredients()
+  }, [])
   const deleteRecipe = async (event: React.SyntheticEvent) => {
     event.preventDefault()
     if (window.confirm(`are you sure you want to delete ${recipe.name}?`)) {
       try {
         await recipeService.remove({ deletingRecipe: recipe})
+        alertDelete()
       } catch {
         setErrorMessage(`Failed to delete ${recipe.name}`)
         setTimeout(() => {
@@ -19,27 +41,30 @@ const RecipeDetails = ({recipe}: {recipe: Recipe}) => {
       }
     }
   }
+  const edit = () => {
+    setEditView(!editView)
+  }
+
   return (
     <div id="recipedetails">
       <ErrorMessage message={errorMessage} />
       <div id="recipedetail_ingredients">
         <h3 className="recipedetail_header">Ingredients</h3>
         <ul id="recipe_ingredientlist">
-          <li>cinnamon</li>
-          <li>cardamom</li>
-          <li>flour</li>
-          <li>cinnamon</li>
-          <li>cardamom</li>
-          <li>flour</li>
+          {recipeIngredients.map((ingredient, index) => 
+            <li key={ingredient + '-' + index}>
+              {ingredient}
+            </li>
+          )}
         </ul>
       </div>
       <div id="recipedetail_instructions">
         <h3 className="recipedetail_header">Instructions</h3>
-        {
-          recipe.instructions.split("\n").map((line, index) => {
-            return <p id="instructionfont" key={'instruction-' + recipe.id + '-' + index}>{line} <br/><br></br></p>
-          })
+        {editView
+        ? <InstructionEdit recipe={recipe}/>
+        : <InstructionText instructions={recipe.instructions} />
         }
+        <button onClick={edit}>edit</button>
       </div>
       <button onClick={(event) => deleteRecipe(event)}>delete</button>
     </div>

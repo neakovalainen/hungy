@@ -1,7 +1,19 @@
 # timelogs for the project and daily logs on what I did (or tried to do)
 
+## 18.12.2026
+Today my plan is to do as many hours as I have time for (realistically 6?). I want to finish the instruction editing functionality for backend and frontend and change the fridge animation. Because today is the last day I'm going to do this project before winter holiday, I want to leave it in a condition, where it is easy to pick it up from in january!
+
+## 17.12.2026
+I didn't have time to do basically anything today, but I still wanted to do something productive, so I showed my website to my family and had them do some user testing. It was more helpful than I had imagined. I realised that I have some problems related to the usefulness of the application so I think I will create a functionality for shopping list generation.
+hours today: 28min
+### hours total: 87h 47min
+
 ## 16.12.2026
-Today I will do the possibility to edit recipes! I will probably get like 4? hours done.
+Today I will do the possibility to edit recipes! I will probably get like 4? hours done. I finally finished ingredient fetching for recipes and got that to work and added frontend axios functionality for recipe instruction editing.
+hours today: 3h 28min
+### hours total: 87h 19min
+
+
 
 ## 15.12.2026
 Because I had a really long day yesterday, I feel like I won't be getting much done today. If I could get like 4-5 hours done, that would be enough for me. I think my main focus is doing deletion for recipes, and after that the database change for ingredients, so that after that i can edit ingredients as well as recipes. <br>

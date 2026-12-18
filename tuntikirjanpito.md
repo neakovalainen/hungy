@@ -1,7 +1,8 @@
 # timelogs for the project and daily logs on what I did (or tried to do)
 
 ## 18.12.2026
-Today my plan is to do as many hours as I have time for (realistically 6?). I want to finish the instruction editing functionality for backend and frontend and change the fridge animation. Because today is the last day I'm going to do this project before winter holiday, I want to leave it in a condition, where it is easy to pick it up from in january!
+Today my plan is to do as many hours as I have time for (realistically 6?). I want to finish the instruction editing functionality for backend and frontend and change the fridge animation. Because today is the last day I'm going to do this project before winter holiday, I want to leave it in a condition, where it is easy to pick it up from in january!<br>
+I was able to do the instruction edit functionality and created a new picture for opend fridge.
 
 ## 17.12.2026
 I didn't have time to do basically anything today, but I still wanted to do something productive, so I showed my website to my family and had them do some user testing. It was more helpful than I had imagined. I realised that I have some problems related to the usefulness of the application so I think I will create a functionality for shopping list generation.

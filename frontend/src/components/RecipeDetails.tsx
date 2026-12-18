@@ -5,10 +5,13 @@ import ErrorMessage from "./ErrorMessage"
 import InstructionText from "./InstructionText"
 import InstructionEdit from "./InstructionEdit"
 
-const RecipeDetails = ({recipe, alertDelete}: {recipe: Recipe; alertDelete: () => void}) => {
+const RecipeDetails = ({recipe, alertDelete, editView, setEditView}:
+  {recipe: Recipe;
+   alertDelete: () => void; 
+   editView: boolean;
+   setEditView: (editView: boolean) => void}) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [recipeIngredients, setRecipeIngredients] = useState<string[]>([])
-  const [editView, setEditView] = useState<boolean>(false)
 
   useEffect(() => {
     const fetchRecipeIngredients = async () => {
@@ -26,7 +29,7 @@ const RecipeDetails = ({recipe, alertDelete}: {recipe: Recipe; alertDelete: () =
       }
     }
     fetchRecipeIngredients()
-  }, [])
+  }, [recipe.instructions])
   const deleteRecipe = async (event: React.SyntheticEvent) => {
     event.preventDefault()
     if (window.confirm(`are you sure you want to delete ${recipe.name}?`)) {
@@ -61,10 +64,15 @@ const RecipeDetails = ({recipe, alertDelete}: {recipe: Recipe; alertDelete: () =
       <div id="recipedetail_instructions">
         <h3 className="recipedetail_header">Instructions</h3>
         {editView
-        ? <InstructionEdit recipe={recipe}/>
+        ? <InstructionEdit recipe={recipe} setEditView={setEditView}/>
         : <InstructionText instructions={recipe.instructions} />
         }
-        <button onClick={edit}>edit</button>
+        <button onClick={edit}>
+        {editView
+        ? <p className="instruction_edit">discard changes</p>
+        : <p className="instruction_edit">edit</p>
+        }
+        </button>
       </div>
       <button onClick={(event) => deleteRecipe(event)}>delete</button>
     </div>

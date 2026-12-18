@@ -33,10 +33,18 @@ const remove = async ({deletingRecipe}:{deletingRecipe: Recipe}) => {
     .delete<Recipe>(`${baseUrl}/${deletingRecipe.id}`, getAuth())
 }
 
+const update = async (recipe: Recipe) => {
+  return await axios
+    .put(`${baseUrl}/${recipe.id}`, recipe, getAuth())
+    .then(response => response.data)
+}
+
 export default {
   getAll,
   getIngredients,
   addNew,
   addRecipeIngredientRelation,
-  remove
+  remove,
+  update
+
 }

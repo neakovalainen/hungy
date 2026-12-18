@@ -27,6 +27,15 @@ const deleteRecipe = async (id: number | undefined) => {
   })
 }
 
+const updateRecipe = async (recipe: Request["body"]) => {
+  const updated_recipe = await Recipe.update(
+    { instructions: recipe.instructions },
+    { where: {id: recipe.id} }
+  )
+  return updated_recipe
+
+}
+
 const addRelation = async (relation: Request["body"]) => {
   const added_relation = await RecipeRelation.create({
     ...relation
@@ -43,7 +52,6 @@ const deleteRelation = async (id: number | undefined) => {
 }
 
 const getRecipeIngredients = async (recipe: Request["body"]) => {
-  console.log('DID IT EVEN COME HEREEEE')
   const recipes = await Recipe.findByPk(recipe.id, {
     attributes: {
       exclude: ['userId', 'user_id']
@@ -53,7 +61,6 @@ const getRecipeIngredients = async (recipe: Request["body"]) => {
       attributes: ['name'],
       through: {attributes: []}
     }})
-  console.log(recipes)
   return recipes
 }
 
@@ -61,6 +68,7 @@ export default {
   getRecipes,
   addRecipe,
   deleteRecipe,
+  updateRecipe,
   addRelation,
   deleteRelation,
   getRecipeIngredients

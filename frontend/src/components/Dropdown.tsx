@@ -2,7 +2,11 @@ import { useState } from "react"
 import RecipeDetails from "./RecipeDetails"
 import type { Recipe } from "../types"
 
-const Dropdown = ({ recipe, alertDelete }: {recipe: Recipe; alertDelete: () => void}) => {
+const Dropdown = ({ recipe, alertDelete, editView, setEditView }:
+ {recipe: Recipe; 
+  alertDelete: () => void; 
+  editView: boolean
+  setEditView: (editView: boolean) => void}) => {
   const [open, setOpen] = useState(false)
   
   const Open = () => {
@@ -20,7 +24,7 @@ const Dropdown = ({ recipe, alertDelete }: {recipe: Recipe; alertDelete: () => v
         }
       </div>
       {open ? (
-        <RecipeDetails recipe={recipe} alertDelete={alertDelete}/>
+        <RecipeDetails recipe={recipe} alertDelete={alertDelete} editView={editView} setEditView={setEditView}/>
       ) : null}
     </div>
   )

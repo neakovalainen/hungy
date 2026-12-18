@@ -177,7 +177,7 @@ p {
   margin: 1%;
   background-color: #F0D9E4;
   padding-left: 3%;
-  border: 0.3rem solid #E1C1D1 ;
+  border: 0.3rem solid #806C79;
   border-radius: 1rem;
   color: #38304e;
   font-family: "Redaction", serif;
@@ -257,7 +257,6 @@ p {
   background: transparent;
   color: #F0D9E4;
   font-size: 140%;
-  /* text-decoration: underline; */
   display: block;
   margin-left: 10%;
   margin-right: auto;
@@ -277,3 +276,24 @@ p {
   margin: 2% auto;
 }
 
+#instruction_edit_textarea {
+  font-family: "Redaction", serif;
+  color: #16131F;
+  font-size: 90%;
+  field-sizing: content;
+  padding: 4%;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-all;
+  border: 0.2rem solid #806C79;
+  background-color:#efdbe5;
+  border-radius: 2%;
+  overflow-y: scroll;
+}
+
+.instruction_edit {
+  font-family: "Redaction", serif;
+  color: #16131F;
+  font-size: 100%;
+
+}

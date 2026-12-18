@@ -10,6 +10,7 @@ const RecipePage = () => {
   const [recipes, setRecipes] = useState<Recipe[]>([])
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [alertDeleteState, setAlertDelete] = useState(false)
+  const [editView, setEditView] = useState<boolean>(false)
 
   useEffect(() => {
     const fetchRecipes = async () => {
@@ -24,7 +25,7 @@ const RecipePage = () => {
       }
     }
     fetchRecipes()
-  }, [showAddition, alertDeleteState])
+  }, [showAddition, alertDeleteState, setEditView, editView])
 
 
   const filterOutDeleted = () => {
@@ -46,7 +47,7 @@ const RecipePage = () => {
         <ul className="recipe_list">
           {recipes.map(recipe =>
             <li className="recipe_element" key={recipe.id}>
-              <Dropdown recipe={recipe} alertDelete={filterOutDeleted}/>
+              <Dropdown recipe={recipe} alertDelete={filterOutDeleted} editView={editView} setEditView={setEditView}/>
             </li>
           )}
         </ul>

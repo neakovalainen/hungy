@@ -1,4 +1,4 @@
-import express, {type Request, type Response} from 'express'
+import express, { type Request, type Response} from 'express'
 import recipeService from '../db_services/recipeService.ts'
 import identifyUser from '../middlewares/identifyUser.ts'
 
@@ -62,5 +62,20 @@ recipeRouter.post('/relation', identifyUser, async (request: Request, response: 
     return response.status(400).json({ error })
   }
 })
+
+recipeRouter.put('/:id', identifyUser, async (request: Request, response: Response) => {
+  console.log('did it like come to here at all?')
+  if (!request.user) {
+    return response.status(401).json({ error: 'unauthorized'})
+  }
+  console.log('came to backend,', request.body)
+  try {
+    const data = await recipeService.updateRecipe(request.body)
+    return response.json(data)
+  } catch (error) {
+    return response.status(400).json({ error })
+  }
+})
+
 
 export default recipeRouter
